@@ -1,0 +1,259 @@
+"use strict";
+/*
+ * 公共统计代码区域
+ * ---必须标注引入时间
+ * Modify:新增google统计
+ * ModifyTime:2018-8-23 16:39:46
+ * */
+//百度AG统计 --- 2018年5月30日
+window._agl = [];
+(function() {
+  _agl.push(
+		['production', '_f7L2XwGXjyszb4d1e2oxPybgD'], ['ext', {
+      userid: 10199634,
+      url: 'https://m.hua.com/'
+		}]
+  );
+  (function() {
+    var agl = document.createElement('script');
+    agl.type = 'text/javascript';
+    agl.async = true;
+    agl.src = 'https://fxgate.baidu.com/angelia/fcagl.js?production=_f7L2XwGXjyszb4d1e2oxPybgD&userid=10199634';
+    var s = document.getElementsByTagName('script')[0];
+    s.parentNode.insertBefore(agl, s);
+  })();
+})();
+
+//百度统计 --- 2018年5月30日
+var _hmt = _hmt || [];
+(function() {
+  var hm = document.createElement("script");
+  hm.src = "https://hm.baidu.com/hm.js?ae896b60487020696d3df0e260c080bf";
+  var s = document.getElementsByTagName("script")[0];
+  s.parentNode.insertBefore(hm, s);
+})();
+
+/*
+ * M站移动端公共模板样式-@2018
+ * 提供基础公共模板的基础功能，记录来源，统计代码等
+ * Design:ColdClub@Hua
+ * Modify:美洽客服定时判断
+ * ModifyTime:2018-8-29 18:58:06
+ *
+ * */
+(function($, window, document) {
+  function autoLoadFile(links, filename, callback) {
+    filename = filename || 'script';
+    var jqueryEl = document.createElement(filename);
+    jqueryEl.onload = callback;
+    if (filename == 'link') {
+      jqueryEl.href = links;
+      var head = document.getElementsByTagName('head')[0]
+      head.appendChild(jqueryEl);
+    } else {
+      jqueryEl.src = links;
+      var body = document.getElementsByTagName('body')[0];
+      body.appendChild(jqueryEl);
+    }
+    console.warn('修复' + filename + ':' + links + '插件！');
+  }
+  var hua = function(customConfig) {
+    //默认配置
+    var config = {
+      menu: {
+        toggle: true,
+        back: true,
+        selector: '.header-bar>.icon-menu',
+        nav: '.nav'
+      },
+      gotop: {
+        rate: 1, //屏幕高度倍数
+        anim: 300 //返回顶部动画时效
+      },
+      lazyimg: {
+        effect: 'fadeIn',
+        threshold: 200,
+        placeholder: '//img02.hua.com/m/pro_detail/375x409.png'
+      },
+      shopcar: {
+        selector: '.nav .icon-badge'
+      }
+    };
+    this.urlparam = {
+      sid: "",
+      u_id: "",
+    };
+    this.pageAttr = {
+      cate: $('meta[name=pagecate]').attr('content'),
+    };
+    var _this = this;
+    var _init = function() {
+      //返回顶部
+      var $goTopEl = $("#goTopBtn");
+      if ($goTopEl.length > 0) {
+        $goTopEl.click(function() {
+          $("html,body").animate({
+            scrollTop: 0
+          }, config.gotop.anim);
+        });
+        $(document).scroll(function() {
+          var $scrollTop = $(this).scrollTop();
+          //ToggleFloatBtn GoTop
+          if ($scrollTop >= window.screen.height * config.gotop.rate) {
+            $goTopEl.show();
+          } else {
+            $goTopEl.hide();
+          }
+        });
+      }
+
+      //自动识别异步加载图片标记[data-original]
+      var $lazyImg = $('img[data-original]');
+      if ($lazyImg.length > 0) {
+        if ($.fn && typeof $.fn.lazyload == 'function') {
+          console.info('已自动开启异步加载图片');
+          $lazyImg.lazyload({
+            effect: config.lazyimg.effect,
+            threshold: config.lazyimg.threshold,
+            placeholder: config.lazyimg.placeholder
+          });
+        } else {
+          autoLoadFile('//img02.hua.com/Scripts/jquery.lazyload.min.js', 'script', function() {
+            $lazyImg.lazyload({
+              effect: config.lazyimg.effect,
+              threshold: config.lazyimg.threshold,
+              placeholder: config.lazyimg.placeholder
+            });
+          });
+        }
+      }
+
+      //绑定切换目录
+      if (config.menu.toggle) {
+        var $toggleMenu = $(config.menu.selector);
+        if ($toggleMenu.length > 0) {
+          $toggleMenu.click(function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            var $nav = $(config.menu.nav);
+            if ($nav.css("display") == "none") {
+              $nav.show();
+            } else {
+              $nav.hide();
+            }
+          })
+        }
+      }
+
+      //绑定返回键
+      if (config.menu.back) {
+        var $back = $('[data-back=true]');
+        if ($back.length > 0) {
+          $back.click(function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            var ref = document.referrer.toLowerCase();
+            if (ref && ref.indexOf("hua.com") > -1) {
+              if (ref.indexOf("/Shopping/orderinfo") > -1) {
+                history.go(-2);
+              } else {
+                history.go(-1);
+              }
+            } else {
+              window.location.replace("/");
+            }
+          });
+        }
+      }
+    };
+    this.meiQiaInit = function() {
+      //判断美洽显示
+      window._MEIQIA = typeof(window._MEIQIA) === 'function' ? window._MEIQIA : new Function();
+      if (this.pageAttr.cate === 'list' || this.pageAttr.cate === 'detail') {
+        $.get('/huactrler/svrtime', function(res) {
+          if (res.Status == 0) {
+            var srvtime = new Date(res.Datas.SvrTime.replace(/-/g, '/'));
+            var h = srvtime.getHours();
+            var m = srvtime.getMinutes();
+            if (h >= 21 || h < 8 || (h === 8 && m < 30)) {
+              _MEIQIA('withoutBtn');
+            }
+            _MEIQIA('init');
+          }
+        });
+      } else {
+        _MEIQIA('init');
+      }
+    }
+    this.getParam = function(paramname) {
+      var kv = location.search.slice(1).split("&");
+      for (var i = 0; i < kv.length; i++) {
+        var index = kv[i].indexOf("=");
+        if (index == -1) {
+          continue;
+        }
+        if (this.urlparam[kv[i].slice(0, index)] && this.urlparam[kv[i].slice(0, index)] !== kv[i].slice(index + 1)) {
+          this.urlparam[kv[i].slice(0, index)] += "|" + kv[i].slice(index + 1);
+        } else {
+          this.urlparam[kv[i].slice(0, index)] = kv[i].slice(index + 1);
+        }
+      }
+      return this.urlparam[paramname];
+    };
+    this.postSid = function() {
+      //记录来源 ajax
+      var locationUrl = location.href;
+      var refererUrl = document.referrer;
+        if (locationUrl.length > 300) {
+            locationUrl = locationUrl.substring(0, 300);
+        }
+        if (refererUrl.length > 200) {
+            refererUrl = refererUrl.substring(0, 200);
+        }
+
+      var apiurl = "/Home/From?rmd=" + Math.random() + "&sid=" + this.urlparam.sid + "&u_id=" + this.urlparam.u_id;
+      apiurl = apiurl + "&url=" + encodeURIComponent(locationUrl) + "&urlreferer=" + encodeURIComponent(refererUrl);
+      $.post(apiurl, function(res) {
+        if (res.Status == 0) {
+          var kefuUrl = 'javascript:_MEIQIA("showPanel");';
+          $('.header-bar .header-bar-chat').attr('href', kefuUrl).css("display", "block");
+          $('nav.nav-chat').remove();
+          if (_this.pageAttr.cate !== 'list') {
+            $('.header-bar-chat').remove();
+          }
+        } else {
+          console.warn('PostSid Error');
+        }
+      });
+    };
+    this.getShopcar = function(isshow) {
+      var $shopcar = $(config.shopcar.selector);
+      if ($shopcar.length > 0) {
+        $.get("/Passport/Login/LoginState", function(res) {
+          if (res.CartCount > 0) {
+            $(config.shopcar.selector).text(res.CartCount).show();
+          } else {
+            $(config.shopcar.selector).hide();
+          }
+        })
+      }
+    };
+    this.preloadImg = function(arr) {
+      if (Object.prototype.toString.call(arr) != "[object Array]") {
+        console.error('参数必须为数组');
+      }
+      for (var i = 0; i < arr.length; i++) {
+        var img = new Image();
+        img.src = arr[i];
+      }
+    }
+    //自调
+    _init();
+    this.getParam();
+    this.postSid();
+    this.getShopcar();
+    this.meiQiaInit();
+  }
+  window.Hua = hua;
+  window.hua = new Hua();
+})(jQuery, window, document);

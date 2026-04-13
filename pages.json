@@ -1,0 +1,94 @@
+{
+	"pages": [
+		{
+			"path": "pages/index/1",
+			"style": {
+				"navigationBarTitleText": "首页",
+				"enablePullDownRefresh": true
+			}
+		},
+		{
+			"path": "pages/index/2",
+			"style": {
+				"navigationBarTitleText": "分类",
+				"enablePullDownRefresh": true
+			}
+		},
+		{
+			"path": "pages/index/3",
+			"style": {
+				"navigationBarTitleText": "花现",
+				"enablePullDownRefresh": true
+			}
+		},
+		{
+			"path": "pages/index/4",
+			"style": {
+				"navigationBarTitleText": "购物车",
+				"enablePullDownRefresh": true
+			}
+		},
+		{
+			"path": "pages/index/5",
+			"style": {
+				"navigationBarTitleText": "我的",
+				"enablePullDownRefresh": true
+			}
+		},
+		{
+			"path": "pages/index/detail",
+			"style": {
+				"navigationBarTitleText": "细节",
+				"enablePullDownRefresh": true
+			}
+		}
+	],
+	"easycom": {
+		"^u-(.*)": "uview-ui/components/u-$1/u-$1.vue"
+	},
+	"tabBar": {
+		"color": "#999999",
+		"selectedColor": "#FF663E",
+		"backgroundColor": "white",
+		"list": [
+			{
+				"pagePath": "pages/index/1",
+				"text": "首页",
+				"iconPath": "/static/wode/tabbar/home-icon11.png",
+				"selectedIconPath": "/static/wode/tabbar/home-icon1-1.png"
+			},
+			{
+				"pagePath": "pages/index/2",
+				"text": "分类",
+				"iconPath": "/static/wode/tabbar/home-icon22.png",
+				"selectedIconPath": "/static/wode/tabbar/home-icon2-2.png"
+			},
+			{
+				"pagePath": "pages/index/3",
+				"text": "花现",
+				"iconPath": "/static/wode/tabbar/home-icon5.png",
+				"selectedIconPath": "/static/wode/tabbar/home-icon5-5.png"
+			},
+			{
+				"pagePath": "pages/index/4",
+				"text": "购物车",
+				"iconPath": "/static/wode/tabbar/home-icon33.png",
+				"selectedIconPath": "/static/wode/tabbar/home-icon3-3.png"
+			},
+			{
+				"pagePath": "pages/index/5",
+				"text": "我的",
+				"iconPath": "/static/wode/tabbar/home-icon44.png",
+				"selectedIconPath": "/static/wode/tabbar/home-icon4-4.png"
+			}
+		]
+	},
+	"globalStyle": {
+		"navigationStyle": "custom",
+		"navigationBarTextStyle": "black",
+		"navigationBarTitleText": "uni-app",
+		"navigationBarBackgroundColor": "#F8F8F8",
+		"backgroundColor": "#F8F8F8"
+	},
+	"uniIdRouter": {}
+}
