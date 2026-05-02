@@ -1,26 +1,32 @@
 <template>
 	<view class="">
-		<image-mosaic :images="imgList" :max-count="4" />
+		<TopBar></TopBar>
 	</view>
 </template>
 
 <script>
 	import ImageMosaic from '@/components/ImageMosaic/ImageMosaic.vue';
+	import TopCarousel from '@/components/3/TopCarousel.vue';
+	import LeftBar from '@/components/2/LeftBar.vue';
+	import RightContent from '@/components/2/RightContent.vue';
+	import TopBar from '@/components/4/TopBar.vue';
+	
 	export default {
 		name: 'Test',
 		components: {
-			ImageMosaic
+			ImageMosaic,
+			TopCarousel,
+			LeftBar,
+			RightContent,
+			TopBar
 		},
 		data() {
 			return {
-				imgList: [
-					'https://img.zcool.cn/community/01e5c55c8b9a86ac725794d0e7d1.jpg@1280w_1l_2o_100sh.jpg',
-					'https://img.zcool.cn/community/01e5c55c8b9a86ac725794d0e7d1.jpg@1280w_1l_2o_100sh.jpg',
-					'https://img.zcool.cn/community/01e5c55c8b9a86ac725794d0e7d1.jpg@1280w_1l_2o_100sh.jpg',
-					'https://img.zcool.cn/community/01e5c55c8b9a86ac725794d0e7d1.jpg@1280w_1l_2o_100sh.jpg',
-					'https://img.zcool.cn/community/01e5c55c8b9a86ac725794d0e7d1.jpg@1280w_1l_2o_100sh.jpg'
-				]
+				
 			}
+		},
+		onLoad() {
+			
 		}
 	}
 </script>

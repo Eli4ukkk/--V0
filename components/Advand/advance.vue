@@ -136,34 +136,29 @@
 	export default {
 		data() {
 			return {
-				// --- 系统状态 ---
 				statusBarHeight: 0,
 
-				// --- 1. 页面全局配置 ---
 				pageConfig: {
 					title: '关于花礼物网',
 					bottomBanner: 'https://img02.hua.com/m/images/aboutus/huali_bottom_banner.png',
-					bottomBannerLink: '#' // 新增
+					bottomBannerLink: '#'
 				},
 
-				// --- 2. 公司简介 ---
 				companyIntro: {
 					bannerUrl: 'https://img02.hua.com/m/images/aboutus/about_head_banner1.png',
-					bannerLink: '#', // 新增
+					bannerLink: '#',
 					paragraphs: [
 						'花礼网Hua.com（原中国鲜花礼品网），国内领先的鲜花行业品牌服务商，隶属于深圳市百易信息技术有限公司。2005年8月正式上线，以“花心思，只为你”为品牌理念，已为千万用户提供优质鲜花礼品配送服务。全国连锁2000多个城市（直辖市、省会、地级市及县城）1-3小时送花上门，并可指定日期和时间范围配送，让心意准时到达。',
 						'2025年2月，女子羽毛球领军人物-世界冠军王祉怡成为花礼网品牌形象代言人，冠军之选，品质为证，品牌与服务品质持续升级，花礼网致力于成为中国最受尊重的鲜花礼品服务商，让普通人的重要时刻，爱都不缺席!'
 					]
 				},
 
-				// --- 3. 视频配置 ---
 				videoConfig: {
 					src: 'https://video.hua.com/publicity_video_2020_m.mp4?v2',
 					poster: 'https://img02.hua.com/m/about_us/publicity_video_img.jpg',
-					link: '#' // 新增
+					link: '#' 
 				},
 
-				// --- 4. 荣誉段落配置 (均新增 link) ---
 				honorParagraphs: [
 					{ text: '2013-2016三次获得行业殊荣：中国电子商务协会评定为', bold: false, link: '#' },
 					{ text: '鲜花礼品行业龙头企业', bold: true, link: '#' },
@@ -173,7 +168,6 @@
 					{ text: '电子商务最具品牌价值奖', bold: true, link: '#' }
 				],
 
-				// --- 5. 奖牌轮播列表 (均新增 link) ---
 				medalList: [
 					{ url: 'https://img02.hua.com/m/images/aboutus/medal20.png', content: '获得“增值电商业务经营许可证”', link: '#' },
 					{ url: 'https://img02.hua.com/m/images/aboutus/medal202003.png', content: '荣获电子商务世界杂志“最喜爱网站TOP100”', link: '#' },
@@ -200,7 +194,6 @@
 					{ url: 'https://img02.hua.com/m/images/aboutus/medal202003.png', content: '荣获中国电子商务颁发的“百佳购物网站”', link: '#' },
 				],
 
-				// --- 6. 核心优势数据 (均新增 link) ---
 				coreStrengths: {
 					title: '核心优势',
 					enTitle: 'CORE STRENGTHS',
@@ -212,11 +205,9 @@
 						{ id: 'adv5', num: '05', align: 'left', icon: 'https://img02.hua.com/m/images/aboutus/group_point5.png', title: '不只鲜花·跨界音乐微电影', desc: '联合GIMC打造“勇敢爱”系列原创微电影、赞助《不要音乐》大型音乐旅行节目，全网播放超5000万次。', link: '#' }
 					]
 				},
-				// 记录元素是否可见的动画状态
 				isShow: { adv1: false, adv2: false, adv3: false, adv4: false, adv5: false },
 				observers: [], 
 
-				// --- 7. 企业合作数据 (新增 link) ---
 				cooperation: {
 					title: '企业合作',
 					enTitle: 'BUSINESS COOPERATION',
@@ -225,7 +216,6 @@
 					link: '#'
 				},
 
-				// --- 8. 企业文化数据 (均新增 link) ---
 				culture: {
 					title: '企业文化',
 					enTitle: 'CORPORATE CULTURE',
@@ -236,7 +226,6 @@
 					]
 				},
 
-				// --- 9. 公司环境数据 (将纯字符串数组改写为对象数组以支持 link) ---
 				environment: {
 					title: '公司环境',
 					enTitle: 'COMPANY ENVIRONMENT',
@@ -260,7 +249,6 @@
 					]
 				},
 
-				// --- 10. 发展历程数据 (新增 link) ---
 				history: {
 					title: '发展历程',
 					enTitle: 'COMPANY HISTORY',
@@ -274,38 +262,27 @@
 			this.statusBarHeight = uni.getSystemInfoSync().statusBarHeight;
 		},
 		onReady() {
-			// 动态循环挂载交叉观察器
 			this.coreStrengths.list.forEach(item => {
 				this.observeElement(item.id);
 			});
 		},
 		onUnload() {
-			// 页面销毁时，断开所有监听，防止内存泄漏
 			this.observers.forEach(observer => observer.disconnect());
 		},
 		methods: {
-			// --- 新增：环境轮播图被点击的代理回调 ---
 			handleEnvClick(index) {
 				const link = this.environment.images[index].link;
 				this.handleJump(link);
 			},
 			
-			// --- 新增：统一的点击检测和跳转处理函数 ---
 			handleJump(link) {
-				console.log('检测到点击，目标链接：', link);
 				
-				// 如果是 # 或者是空，拦截跳转
 				if (!link || link === '#') {
-					console.log('当前项未配置跳转链接，停止跳转');
 					return;
 				}
-
-				// 使用 uni-app 的路由跳转进行处理
 				uni.navigateTo({
 					url: link,
 					fail: (err) => {
-						// 降级处理：如果是个 tabbar 页面，navigateTo 会报错，这时候用 switchTab
-						console.log('navigateTo 失败，尝试 switchTab 跳转');
 						uni.switchTab({
 							url: link
 						});
@@ -316,11 +293,10 @@
 			// 核心监听方法
 			observeElement(id) {
 				const observer = uni.createIntersectionObserver(this);
-				// relativeToViewport({bottom: -50}) 表示元素进入屏幕底部 50px 时触发
 				observer.relativeToViewport({ bottom: -50 }).observe('#' + id, (res) => {
 					if (res.intersectionRatio > 0) {
 						this.isShow[id] = true;
-						observer.disconnect(); // 触发后解绑
+						observer.disconnect();
 					}
 				});
 				this.observers.push(observer);
@@ -329,22 +305,17 @@
 	};
 </script>
 
-<style scoped>
-	/* 初始状态：从左侧偏移并透明 */
+<style>
 	.slide-left {
 		opacity: 0;
 		transform: translateX(-150rpx);
 		transition: all 0.8s ease-out;
 	}
-
-	/* 初始状态：从右侧偏移并透明 */
 	.slide-right {
 		opacity: 0;
 		transform: translateX(150rpx);
 		transition: all 0.8s ease-out;
 	}
-
-	/* 触发后的状态：回到原位，完全不透明 */
 	.slide-visible {
 		opacity: 1 !important;
 		transform: translateX(0) !important;

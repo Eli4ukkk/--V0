@@ -166,10 +166,6 @@
 				<text class="flex" style="display: block; width: 90px;">{{ detailSection.packageLabel }}</text>
 				<text class="margin-left-xl" style="display: block;">{{ detailSection.packageValue }}</text>
 			</view>
-			<view class="radius bg-white " style="padding: 10rpx 40rpx;">
-				<text class="" style="">{{ detailSection.idLabel }}</text>
-				<text class="margin-left-xl">{{ detailSection.idValue }}</text>
-			</view>
 			
 			<image
 				v-for="(img, index) in detailSection.images"
@@ -243,26 +239,28 @@
 				// --- 2. 媒体轮播配置 ---
 				swiperMedia: [
 					{ 
-						type: 'video', 
-						url: 'https://video.hua.com/9012709_49f04fef96.mp4', 
-						poster: 'https://img01.hua.com/uploadpic/newpic/9012709.jpg',
-						link: '#'
+						type: '', 
+						url: '', 
+						poster: '',
+						link: ''
 					},
-					{ type: 'image', url: 'https://img01.hua.com/uploadpic/newpic/202312141552050735.jpg'},
-					{ type: 'image', url: 'https://img01.hua.com/uploadpic/newpic/202312141552105503.jpg'},
-					{ type: 'image', url: 'https://img01.hua.com/uploadpic/newpic/202312141552158235.jpg'}
+					{ type: '', url: ''},
+					{ type: '', url: ''},
+					{ type: '', url: ''}
 				],
 				
 				// --- 3. 商品基础信息 ---
 				productInfo: {
-					price: '236',
+					// 必定有的信息
 					originalPriceLabel: '市场价',
-					originalPrice: '296',
-					title: 'Love you',
-					salesText: '已售出2.33万件',
-					description: '红玫瑰14枝 香槟玫瑰5枝',
-					tagText: '红玫瑰和香槟玫瑰的搭配',
-					link: '#' 
+					
+					price: '',
+					originalPrice: '',
+					title: '',
+					salesText: '',
+					description: '',
+					tagText: '',
+					link: '' 
 				},
 				
 				// --- 4. 配送与规格参数 ---
@@ -272,46 +270,45 @@
 					link: '#'
 				},
 				productSpecs: {
-					languageLabel: '花语',
-					languageValue: '爱你不止三千遍',
-					materialLabel: '材料',
+					// 必定有的信息
+					languageLabel: '',
+					materialLabel: '',
+					deliveryLabel: '',
+					
+					languageValue: '',
 					materials: [
-						'红玫瑰14枝',
-						'香槟玫瑰枝',
-						'橙色多头泡泡3枝(6头以上/枝)',
-						'喷泉草2枝',
-						'尤加利叶若干'
+						'',
+						'',
+						'',
+						'',
+						''
 					],
-					deliveryLabel: '配送',
-					deliveryArea: '全国',
-					link: '#'
+					deliveryArea: '',
+					link: ''
 				},
 				
 				// --- 5. 评价预览块 ---
 				reviewData: {
 					sectionTitle: '晒单与评价',
-					totalCountText: '最近已有705条评价',
 					viewAllText: '查看全部评论',
-					link: '#', 
+					
+					totalCountText: '',
+					link: '', 
 					user: {
-						avatar: 'https://img02.hua.com/uploadpic/gravatar/202603/4112075_20260327080558.png',
-						name: '鲁*士',
-						content: '漂亮，送人很有面子！花朵很新鲜！',
+						avatar: '',
+						name: '',
+						content: '',
 						image: '', 
-						location: '北京海淀区域'
+						location: ''
 					}
 				},
 				
 				// --- 6. 品牌优势说明 ---
 				brandSection: {
 					title: '为什么选择我们',
+					
 					advantages: [
-						{ icon: 'https://img02.hua.com/m/pro_detail/m_details_brand_01.png', text: '获评鲜花龙头企业'},
-						{ icon: 'https://img02.hua.com/m/pro_detail/m_details_brand_02.png', text: '品牌代言人王祉怡'},
-						{ icon: 'https://img02.hua.com/m/pro_detail/m_details_brand_03.png', text: '赛事冠军花艺师团队'},
-						{ icon: 'https://img02.hua.com/m/pro_detail/m_details_brand_04.png', text: '严选花材'},
-						{ icon: 'https://img02.hua.com/m/pro_detail/m_details_brand_05.png', text: '12道严苛品控标准'},
-						{ icon: 'https://img02.hua.com/m/pro_detail/m_details_brand_06.png', text: '500万用户信赖好评'}
+						
 					]
 				},
 				
@@ -319,27 +316,15 @@
 				detailSection: {
 					title: '商品详情',
 					idLabel: '编号',
-					idValue: '9012709',
 					typeLabel: '类型',
-					typeValue: '鲜花',
 					packageLabel: '包装',
+					
+					
+					idValue: '',
+					typeValue: '',
 					packageValue: '英文守护爱情防水牛皮纸红色（浪漫唯爱2张，热恋1张，白色棉纸3张，红金色欧雅纸4张，圆心网酒红2张）红色烫金丝带，缎纱丝带酒红色蝴蝶结',
 					images: [
-						{ url: 'https://img01.hua.com/uploadpic/images/by_2023121415223057.jpg', customClass: ''},
-						{ url: 'https://img01.hua.com/uploadpic/images/by_20240215155137931.jpg', customClass: ''},
-						{ url: 'https://img01.hua.com/uploadpic/images/by_202312141522319.jpg', customClass: 'margin-top-xl'},
-						{ url: 'https://img01.hua.com/uploadpic/images/by_20231214152231201.jpg', customClass: ''},
-						{ url: 'https://img01.hua.com/uploadpic/images/by_20231214152231491.jpg', customClass: 'margin-top-xl'},
-						{ url: 'https://img01.hua.com/uploadpic/images/by_20231214152231750.jpg', customClass: ''},
-						{ url: 'https://img01.hua.com/uploadpic/images/by_2023121415223237.jpg', customClass: ''},
-						{ url: 'https://img01.hua.com/uploadpic/images/by_20231214152232323.jpg', customClass: ''},
-						{ url: 'https://img02.hua.com/pc/images/xianhua_cardstyle.jpg', customClass: ''},
-						{ url: 'https://img02.hua.com/m/detail/p1.jpg', customClass: ''},
-						{ url: 'https://img02.hua.com/m/detail/p2.jpg', customClass: ''},
-						{ url: 'https://img02.hua.com/m/detail/hua3.jpg', customClass: ''},
-						{ url: 'https://img02.hua.com/m/detail/hua4.jpg', customClass: ''},
-						{ url: 'https://img02.hua.com/m/detail/p5.jpg', customClass: ''},
-						{ url: 'https://img02.hua.com/m/detail/tishi.jpg', customClass: ''}
+						
 					]
 				},
 				
@@ -363,9 +348,10 @@
 				}
 			}
 		},
-		onLoad() {
+		onLoad(options) {
 			this.getSwiperHeight();
-			this.getStatusBarHeight(); 
+			this.getStatusBarHeight();
+			this.getDetailData(options.name || '');
 		},
 		onReady() {
 			this.videoContext = uni.createVideoContext('myVideo', this);
@@ -452,7 +438,49 @@
 			callService() {
 				// Phone service logic
 				console.log('触发拨打电话');
-			}
+			},
+			
+			
+			//
+			getDetailData(name = '') {
+				uni.request({
+					url: 'http://fastudy.cc/api/detail/index', // 改成你的实际接口地址
+					method: 'GET',
+					data: name ? { name } : {},
+					success: (res) => {
+						const body = res.data || {};
+						if (body.code !== 1) {
+							uni.showToast({
+								title: body.msg || '详情加载失败',
+								icon: 'none'
+							});
+							return;
+						}
+			
+						const data = body.data || {};
+			
+						this.swiperMedia = data.swiperMedia || [];
+						this.productInfo = Object.assign({}, this.productInfo, data.productInfo || {});
+						this.deliveryInfo = Object.assign({}, this.deliveryInfo, data.deliveryInfo || {});
+						this.productSpecs = Object.assign({}, this.productSpecs, data.productSpecs || {});
+						this.reviewData = Object.assign({}, this.reviewData, data.reviewData || {});
+						this.brandSection = Object.assign({}, this.brandSection, data.brandSection || {});
+						this.detailSection = Object.assign({}, this.detailSection, data.detailSection || {});
+						this.bottomBar = Object.assign({}, this.bottomBar, data.bottomBar || {});
+						this.floatBtn = Object.assign({}, this.floatBtn, data.floatBtn || {});
+			
+						this.currentSwiperIndex = 0;
+						this.isVideoPlaying = false;
+					},
+					fail: () => {
+						uni.showToast({
+							title: '网络请求失败',
+							icon: 'none'
+						});
+					}
+				});
+			},
+
 		}
 	}
 </script>

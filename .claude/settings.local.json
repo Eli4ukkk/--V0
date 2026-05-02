@@ -1,8 +1,0 @@
-{
-  "permissions": {
-    "allow": [
-      "Bash(cd \"F:/HX/花礼网\" && rm -rf unpackage)",
-      "Bash(cd \"F:/HX/花礼网\" && sed -i \"s/:key=\\\\\"'left-' + index\\\\\"/:key=\\\\\"index\\\\\"/g\" pages/index/3.vue && sed -i \"s/:key=\\\\\"'right-' + index\\\\\"/:key=\\\\\"index\\\\\"/g\" pages/index/3.vue)"
-    ]
-  }
-}
